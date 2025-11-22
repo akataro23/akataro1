@@ -1,0 +1,306 @@
+html {
+    scroll-behavior: smooth;
+}
+
+/* 全体の設定 */
+body {
+    font-family: "Hiragino Maru Gothic ProN", "Comic Sans MS", cursive;
+    background: linear-gradient(135deg, #fff5f8, #fdf6ff);
+    color: #444;
+    margin: 0;
+    padding: 0;
+}
+
+/* ヘッダー */
+header {
+    text-align: center;
+    background: linear-gradient(90deg, #ffb6c1, #ffd1dc, #b0e0e6);
+    color: #fff;
+    padding: 40px 20px;
+    border-bottom: 5px dotted #fff;
+}
+
+header h1 {
+    font-size: 2em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px #ff7f9c;
+}
+
+header p {
+    font-size: 1.1em;
+}
+
+/* ナビゲーション */
+nav ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: #fff;
+    background: #ff9eb5;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+nav a:hover {
+    background: #fff;
+    color: #ff7f9c;
+    box-shadow: 0 0 10px #ff9eb5;
+}
+
+/* セクション */
+section {
+    background: #fff;
+    margin: 40px auto;
+    padding: 30px 20px;
+    border-radius: 20px;
+    width: 80%;
+    max-width: 800px;
+    box-shadow: 0 4px 15px rgba(255, 182, 193, 0.3);
+}
+
+/* 見出し */
+section h2 {
+    text-align: center;
+    color: #ff7f9c;
+    border-bottom: 3px dashed #ffc0cb;
+    padding-bottom: 10px;
+    font-size: 1.5em;
+}
+
+section a {
+    text-decoration: none;
+    color: #333;
+}
+
+/* リスト */
+section ul {
+    list-style: none;
+    padding: 0;
+}
+
+section li {
+    background: #ffe6ea;
+    margin: 10px 0;
+    padding: 10px 15px;
+    border-radius: 10px;
+    transition: transform 0.2s;
+}
+
+section li:hover {
+    transform: scale(1.03);
+}
+
+/* ボタン風リンクにする */
+#works li a {
+    display: inline-block;
+    background: linear-gradient(135deg, #ffe6ea, #fff0f5);
+    color: #ff7f9c;
+    font-weight: bold;
+    text-align: center;
+    padding: 10px 20px;
+    border-radius: 15px;
+    box-shadow: 0 3px 8px rgba(255, 182, 193, 0.3);
+    transition: 0.3s;
+}
+
+/* hover時ふわっと */
+#works li a:hover {
+    background: linear-gradient(135deg, #ffb6c1, #ffd1dc);
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(255, 182, 193, 0.4);
+}
+
+section li a {
+    display: inline;
+    background: none;
+    box-shadow: none;
+    padding: 0;
+    color: #333;
+}
+
+
+/* フッター */
+footer {
+    text-align: center;
+    background: #ffd1dc;
+    padding: 15px;
+    color: #555;
+    font-size: 0.9em;
+    border-top: 3px dotted #fff;
+}
+
+/* きのこのbody */
+#kinoko {
+    text-align: center;
+    font-family: "Segoe UI", sans-serif;
+    background: #438f1e;
+    color: #333;
+}
+
+h1 {
+    margin-top: 30px;
+}
+
+button {
+    background-color: #ffcc66;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1.2em;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #ffaa33;
+}
+
+/* 🍄カード部分 */
+.card {
+    display: inline-block;
+    margin: 30px auto;
+    background: #e2e2d0;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    width: 300px;
+    transition: 0.3s;
+}
+
+/* カードふわっと */
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.25);
+}
+
+.card img {
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+#result {
+    font-size: 1.1em;
+    line-height: 1.4em;
+}
+
+.boxflex {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 250px;
+}
+
+.imgCard {
+    width: 250px;
+    height: 250px;
+    background-color: #e2e2d0;
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.imgCard img {
+    width: 70%;
+    height: 70%;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.buyBtn {
+    width: 250px;
+    margin-top: 8px;
+    padding: 8px;
+    background-color: #a2c23a;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.buyBtn:hover {
+    background-color: #8cab2d;
+}
+
+/* レスポンシブデザインするよ～！ */
+@media screen and (max-width:768px) {
+    header {
+        padding: 30px 10px;
+    }
+
+    header h1 {
+        font-size: 1.6em;
+    }
+
+    header p {
+        font-size: 1em;
+    }
+
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    nav a {
+        display: block;
+        width: 70%;
+        text-align: center;
+    }
+
+    section {
+        width: 90%;
+        padding: 20px 15px;
+    }
+
+    section h2 {
+        font-size: 1.3em;
+    }
+
+    footer {
+        font-size: 0.8em;
+        padding: 10px;
+    }
+
+}
+
+/* 小さい画面 */
+@media screen and (max-width:480px) {
+    header h1 {
+        font-size: 1.4em;
+    }
+
+    nav a {
+        width: 85%;
+        padding: 10px;
+    }
+
+    section {
+        margin: 20px auto;
+    }
+
+    section li {
+        font-size: 0.9em;
+    }
+}

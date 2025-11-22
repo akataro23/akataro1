@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>靴飛ばし天気占い</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: "sans-serif";
+      margin-top: 50px;
+      transition: background 1s ease;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    #shoe {
+      font-size: 2rem;
+      position: relative;
+      left: 0;
+      top: 0;
+      transition: left 0.05s linear, top 0.05s linear;
+      display: inline-block;
+    }
+    #message {
+      font-size: 1.3rem;
+      margin-top: 15px;
+    }
+    #result-card {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 20px 40px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      background: white;
+      font-size: 1.5rem;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    #result-card.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+    button {
+      font-size: 1.2rem;
+      padding: 10px 20px;
+      margin-bottom: 30px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>靴飛ばし天気占い！</h1>
+  <button onclick="startUranai()">スタート！</button>
+  <div id="shoe">👟</div>
+  <p id="message"></p>
+  <div id="result-card"></div>
+
+  <script>
+    function startUranai() {
+      const shoe = document.getElementById("shoe");
+      const message = document.getElementById("message");
+      const resultCard = document.getElementById("result-card");
+      const body = document.body;
+
+      // リセット
+      shoe.textContent = "👟";
+      shoe.style.left = "0px";
+      shoe.style.top = "0px";
+      message.textContent = "";
+      resultCard.textContent = "";
+      resultCard.classList.remove("show");
+
+      // 背景リセット
+      body.style.background = "#ffffff";
+
+      let t = 0;
+      const interval = setInterval(() => {
+        const x = t * 60;
+        const y = -(Math.sin(t / 2) * 100);
+        shoe.style.left = x + "px";
+        shoe.style.top = y + "px";
+        t += 0.25;
+
+        if (x >= 300) {
+          clearInterval(interval);
+          shoe.textContent = "💥";
+          shoe.style.top = "0px";
+
+          setTimeout(() => {
+            message.textContent = "靴は…";
+            setTimeout(() => {
+              const num = Math.floor(Math.random() * 3);
+
+              if (num === 0) {
+                resultCard.textContent = "上向き！！！☀ 明日の天気は晴れ ☀";
+                body.style.background = "#ffe066"; // sunny
+              } else if (num === 1) {
+                resultCard.textContent = "裏返った！！！☔ 明日の天気は雨 ☔";
+                body.style.background = `url("image/rain.jpg") repeat center top / 200px auto`; // rainy
+              } else {
+                resultCard.textContent = "横向き！！！☁ 明日の天気は曇り ☁";
+                body.style.background = "#cccccc"; // cloudy
+              }
+
+              resultCard.classList.add("show");
+            }, 2000);
+          }, 1000);
+        }
+      }, 80);
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>きのこ占い</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="kinoko">
+
+    <h1>🍄きのこ占い🍄</h1>
+    <button id="startBtn">占う！</button>
+
+    <div class="card" id="mushroomCard" style="display: none;">
+        <img id="mushroom" src="image/mush0.png" alt="きのこの画像">
+        <p id="result"></p>
+    </div>
+
+    <script>
+        const mushrooms = [
+            { src: "mush0.png", name: "ベニテングダケ", poison: true },
+            { src: "mush1.png", name: "ドクツルタケ", poison: true },
+            { src: "mush2.png", name: "ドクヤマドリ", poison: true },
+            { src: "mush3.png", name: "カエンタケ", poison: true },
+            { src: "mush4.png", name: "ヤマドリタケモドキ", poison: true },
+            { src: "mush5.png", name: "松茸", poison: false },
+            { src: "mush6.png", name: "トリュフ", poison: false },
+        ];
+
+        const button = document.getElementById("startBtn");
+        const img = document.getElementById("mushroom");
+        const result = document.getElementById("result");
+        const card = document.getElementById("mushroomCard");
+
+        function showRandomMushroom() {
+            const randomIndex = Math.floor(Math.random() * mushrooms.length);
+            const selected = mushrooms[randomIndex];
+
+            img.src = "image/" + selected.src;
+            card.style.display = "block";
+
+            if (selected.poison) {
+                result.innerHTML = `😨${selected.name}！毒キノコ！<br>あなたは死んだ…💀`;
+                result.style.color = "red";
+            } else {
+                result.innerHTML = `🌈${selected.name}！おいしいきのこ！<br>今日もハッピー✨`;
+                result.style.color = "green";
+            }
+        }
+
+        button.addEventListener("click", showRandomMushroom);
+    </script>
+</body>
+
+</html>

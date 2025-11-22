@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>photo-store</title>
+    <!-- <link rel="stylesheet" href="style.css"> -->
+</head>
+
+<body>
+
+    <style>
+        h1 {
+            text-align: center;
+        }
+
+        .phtCard {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        #mushroomPhoto {
+            display: block;
+            max-width: 250px;
+            height: 250px;
+            margin-bottom: 10px;
+        }
+
+        .btnArea {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 300px;
+            margin: 0 auto;
+        }
+
+        .btnArea button {
+            font-size: 20px;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 8px;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btnArea button:hover {
+            background: #dcdcdc;
+        }
+    </style>
+    <header>
+        <h1>Photo</h1>
+    </header>
+    <div>
+        <div class="phtCard" id="photoCard">
+            <img id="mushroomPhoto" src="image/mush0.png" alt="きのこの写真">
+        </div>
+        <div class="btnArea">
+            <button id="leftBtn"><</button>
+             <button id="closeBtn">×</button>
+            <button id="rightBtn">></button>
+        </div>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        let i = Number(params.get("img")) || 0;
+
+        const photo = document.getElementById("mushroomPhoto");
+        photo.src = `image/mush${i}.png`;
+
+        function nextPhoto() {
+            i = (i + 1) % 7;
+            document.getElementById("mushroomPhoto").src = `image/mush${i}.png`;
+        }
+        function prevPhoto() {
+            i = (i - 1 + 7) % 7;
+            document.getElementById("mushroomPhoto").src = `image/mush${i}.png`;
+        }
+
+        function winClose() {
+            window.close();
+        }
+
+        let rightBtn = document.getElementById("rightBtn");
+        let leftBtn = document.getElementById("leftBtn");
+        let closeBtn = document.getElementById("closeBtn");
+        let closePht = document.getElementById("mushroomPhoto");
+
+        rightBtn.addEventListener('click', nextPhoto);
+        leftBtn.addEventListener('click', prevPhoto);
+        closeBtn.addEventListener('click', winClose);
+        closePht.addEventListener('click', winClose);
+
+    </script>
+</body>
+
+</html>

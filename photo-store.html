@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>photo-store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="boxflex">
+
+
+        <div class="item">
+            <div class="imgCard">
+                <img src="image/mush0.png" alt="" onclick="winOpen(0)">
+            </div>
+            <button class="buyBtn">購入</button>
+        </div>
+
+        <div class="item">
+            <div class="imgCard">
+                <img src="image/mush1.png" alt="" onclick="winOpen(1)">
+            </div>
+            <button class="buyBtn">購入</button>
+        </div>
+
+        <div class="item">
+            <div class="imgCard">
+                <img src="image/mush2.png" alt="" onclick="winOpen(2)">
+            </div>
+            <button class="buyBtn">購入</button>
+        </div>
+
+        <div class="item">
+            <div class="imgCard">
+                <img src="image/mush3.png" alt="" onclick="winOpen(3)">
+            </div>
+            <button class="buyBtn">購入</button>
+        </div>
+
+        <div class="item">
+            <div class="imgCard">
+                <img src="image/mush4.png" alt="" onclick="winOpen(4)">
+            </div>
+            <button class="buyBtn">購入</button>
+        </div>
+
+        <div class="item">
+            <div class="imgCard">
+                <img src="image/mush5.png" alt="" onclick="winOpen(5)">
+            </div>
+            <button class="buyBtn">購入</button>
+        </div>
+
+        <div class="item">
+            <div class="imgCard">
+                <img src="image/mush6.png" alt="" onclick="winOpen(6)">
+            </div>
+            <button class="buyBtn">購入</button>
+        </div>
+    </div>
+
+
+    <script>
+        function winOpen(index) {
+           window.open(`photo-img.html?img=${index}`, "win", "height=500,width=500");
+        }
+
+    </script>
+
+</body>
+
+</html>
